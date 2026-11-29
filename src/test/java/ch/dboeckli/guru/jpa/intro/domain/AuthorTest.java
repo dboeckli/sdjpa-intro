@@ -68,8 +68,12 @@ class AuthorTest {
         Author author = new Author();
         author.setId(1L);
 
-        assertNotEquals(author, null);
-        assertNotEquals(author, "not an author");
+        assertFalse(authorEquals(author, null));
+        assertFalse(authorEquals(author, "not an author"));
+    }
+
+    private static boolean authorEquals(Author author, Object other) {
+        return author.equals(other);
     }
 
     @Test
