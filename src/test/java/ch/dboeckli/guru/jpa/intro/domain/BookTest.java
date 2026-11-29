@@ -47,4 +47,30 @@ class BookTest {
         assertEquals(book1.hashCode(), book2.hashCode());
     }
 
+    @Test
+    void testBookEqualityWithSameInstance() {
+        Book book = new Book("Book 1", "ISBN1", "Publisher 1", 1L);
+        book.setId(1L);
+
+        assertEquals(book, book);
+    }
+
+    @Test
+    void testBookEqualityWithNullAndDifferentType() {
+        Book book = new Book("Book 1", "ISBN1", "Publisher 1", 1L);
+        book.setId(1L);
+
+        assertNotEquals(book, null);
+        assertNotEquals(book, "not a book");
+    }
+
+    @Test
+    void testBookHashCodeWithNullId() {
+        Book book1 = new Book("Book 1", "ISBN1", "Publisher 1", 1L);
+        Book book2 = new Book("Book 1", "ISBN1", "Publisher 1", 1L);
+
+        assertEquals(book1.hashCode(), book2.hashCode());
+        assertEquals(0, book1.hashCode());
+    }
+
 }
