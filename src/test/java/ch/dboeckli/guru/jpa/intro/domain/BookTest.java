@@ -3,6 +3,7 @@ package ch.dboeckli.guru.jpa.intro.domain;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 class BookTest {
@@ -45,6 +46,36 @@ class BookTest {
         book2.setId(1L);
 
         assertEquals(book1.hashCode(), book2.hashCode());
+    }
+
+    @Test
+    void testBookEqualityWithSameInstance() {
+        Book book = new Book("Book 1", "ISBN1", "Publisher 1", 1L);
+        book.setId(1L);
+
+        assertEquals(book, book);
+    }
+
+    @Test
+    void testBookEqualityWithNullAndDifferentType() {
+        Book book = new Book("Book 1", "ISBN1", "Publisher 1", 1L);
+        book.setId(1L);
+
+        assertFalse(bookEquals(book, null));
+        assertFalse(bookEquals(book, "not a book"));
+    }
+
+    private static boolean bookEquals(Book book, Object other) {
+        return book.equals(other);
+    }
+
+    @Test
+    void testBookHashCodeWithNullId() {
+        Book book1 = new Book("Book 1", "ISBN1", "Publisher 1", 1L);
+        Book book2 = new Book("Book 1", "ISBN1", "Publisher 1", 1L);
+
+        assertEquals(book1.hashCode(), book2.hashCode());
+        assertEquals(0, book1.hashCode());
     }
 
 }
