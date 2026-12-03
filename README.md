@@ -1,5 +1,13 @@
 # Introduction to Spring Data JPA
 
+[![Maven Build](https://github.com/dboeckli/sdjpa-intro/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/sdjpa-intro/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-intro&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-intro)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-intro&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-intro)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-intro&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-intro)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-intro&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-intro)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-intro&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-intro)
+
 Spring Boot 4 / Spring Data JPA demo project on Java 25, demonstrating JPA repositories
 (natural/UUID/composite/embedded IDs) against H2 (MySQL-compat mode) and MySQL, with schema
 management via Flyway and Liquibase.
@@ -268,7 +276,7 @@ repo, starts the agent, and connects the IntelliJ MCP server. The app runs on po
 Allow the kit source (GitHub without cloning):
 
 ```powershell
-sbx settings set kit.allowedSources --% "[\"docker.io/\",\"codeberg.org/dboeckli/\"]"
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
 ```
 
 Start a new sandbox:
@@ -299,3 +307,7 @@ The sandbox mounts the repo via filesystem passthrough, which blocks symlinks â€
 (prettier) would fail with `EPERM` unless npm skips bin links. The kit sets `npm_config_bin_links=false`
 globally, so no manual export is needed.
 
+## Credits
+
+Many thanks to **John Thompson** ([@springframeworkguru](https://github.com/springframeworkguru), [springframework.guru](https://springframework.guru))
+for his excellent Spring Framework / Spring Data courses on Udemy.
