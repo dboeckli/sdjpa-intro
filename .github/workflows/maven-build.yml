@@ -12,7 +12,7 @@ on:
   pull_request:
     branches: [ "main", "master" ]
   schedule:
-    - cron: '15 7 * * *'
+    - cron: '15 11 2-31/2 * *' # every 2 days at 11:15 UTC (even days)
 jobs:
 
   setup:
